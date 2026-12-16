@@ -9,3 +9,14 @@ class pessoasProfissionaisSaude(models.Model):
 
     def __str__(self):
         return self.nomeSocial
+
+class ConsultaMedica(models.Model):
+    data = models.DateTimeField()
+    profissional = models.ForeignKey(
+        pessoasProfissionaisSaude,
+        on_delete=models.PROTECT,
+        related_name='consultas'
+    )
+
+    def __str__(self):
+        return f"Consulta - {self.profissional} - {self.data}"

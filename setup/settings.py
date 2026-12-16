@@ -26,9 +26,13 @@ SECRET_KEY = 'django-insecure-@(50a1^$^d1n$0q!%0zg4zonln&koaqh63w9sqge_ejdu-dey8
 DEBUG = True
 
 ALLOWED_HOSTS = [
-
+    'localhost',
+    '127.0.0.1',
 ]
 
+CORS_ALLOWED_ORIGINS = [
+    'http://localhost:5173' # front end ficticio
+]
 
 # Application definition
 
@@ -40,6 +44,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
+    'corsheaders',
     'api_lacrei_saude'
 ]
 
@@ -51,6 +56,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'corsheaders.middleware.CorsMiddleware'
 ]
 
 ROOT_URLCONF = 'setup.urls'
