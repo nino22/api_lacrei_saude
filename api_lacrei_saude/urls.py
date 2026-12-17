@@ -1,8 +1,28 @@
-from django.contrib import admin
 from django.urls import path
-
 from . import views
 
 urlpatterns = [
-    path('criar/', views.index, name='criar')
+
+    # Profissionais
+    path(
+        'profissionais/',
+        views.cadastrarProfissionaisDeSaude
+    ),
+
+    path(
+        'profissionais/<int:id>/',
+        views.editarProfissionaisDeSaude
+    ),
+
+    # Consultas
+    path(
+        'consultas/',
+        views.cadastrarConsultasMedicas
+    ),
+
+    path(
+        'consultas/<int:id>/',
+        views.editarConsultasMedicas
+    ),
+
 ]
